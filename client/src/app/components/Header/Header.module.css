@@ -1,0 +1,167 @@
+.header {
+    position: sticky;
+    width: 100%;
+    z-index: 50;
+    transition: all 0.3s ease;
+    background: radial-gradient(circle, #f6d365, #fda085); /* Warm gold to honey gradient */
+    color: #3b2f2f; /* Espresso for softer readability */
+    height: 5rem; /* Taller header */
+    display: flex;
+    align-items: center; /* Vertically centers content */
+    cursor: pointer;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 0.5rem;
+    display: flex; /* Ensures content aligns in a row */
+    justify-content: space-between; /* Space between logo and nav items */
+    align-items: center; /* Vertically centers content inside */
+    height: 100%; /* Ensures content spans full header height */
+  }
+  
+  .headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .logo {
+    font-size: 2rem; /* Larger font for logo */
+    font-weight: bold;
+    color: #3b2f2f;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Prevents line breaks for the logo text */
+  }
+  
+  .logo:hover {
+    color: #ffebc1; /* Light honey gold for hover */
+  }
+  
+  .navLinks {
+    display: flex; /* Align items horizontally */
+    gap: 1.5rem; /* Space between navigation items */
+    margin-left: auto; /* Push navigation items to the right */
+    align-items: center;
+    height: 100%; /* Ensures items take full height of the header */
+  }
+  
+  .navItem {
+    position: relative; /* Required for dropdown positioning */
+  }
+  
+  .navLink {
+    font-size: 1.2rem; /* Larger font for better readability */
+    font-weight: bold;
+    color: #3b2f2f;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Prevents line breaks for nav items like "Reports v" */
+  }
+  
+  .navLink:hover {
+    color: #ffebc1; /* Light honey gold on hover */
+  }
+  
+  .dropdownButton {
+    display: inline-flex; /* Aligns text and icon in a single row */
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #3b2f2f;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    white-space: nowrap; /* Prevents line breaks in dropdown button text */
+  }
+  
+  .dropdownButton:hover {
+    color: #ffebc1;
+  }
+  
+  .dropdownIcon {
+    margin-left: 0.25rem; /* Space between text and icon */
+    height: 1rem;
+    width: 1rem;
+  }
+  
+  .authButtons {
+    display: flex;
+    gap: 1.5rem; /* Space between Sign In and Get Started buttons */
+    align-items: center;
+    height: 100%; /* Align buttons to header height */
+  }
+  
+  .signInButton {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #3b2f2f;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .signInButton:hover {
+    color: #ffebc1;
+  }
+  
+  .signUpButton {
+    padding: 0.8rem 1.5rem; /* Adjusted padding for proportional button size */
+    border: 2px solid #3b2f2f;
+    border-radius: 0.375rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff8e7;
+    background: #c28c5b;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .signUpButton:hover {
+    background: #ad7746;
+    color: #3b2f2f;
+  }
+  
+  .mobileMenuButton {
+    display: block;
+    padding: 0.8rem;
+  }
+  
+  .menuButton {
+    background: #c28c5b;
+    border-radius: 0.375rem;
+    padding: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff8e7;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+  
+  .menuButton:hover {
+    background: #ad7746;
+  }
+  
+  @media (min-width: 768px) {
+    .mobileMenuButton {
+      display: none;
+    }
+  
+    .desktopNav {
+      display: flex;
+      align-items: center;
+    }
+  
+    .authButtons {
+      display: flex;
+      align-items: center;
+    }
+  }
+  
