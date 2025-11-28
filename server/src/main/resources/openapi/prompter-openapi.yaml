@@ -1,0 +1,43 @@
+openapi: "3.0.0"
+info:
+  title: Prompter API
+  version: 1.0.0
+  description: OpenAPI specification for Prompter service
+
+paths:
+  /api/prompt:
+    post:
+      tags:
+        - prompter
+      operationId: sendPrompt
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SendPromptRequest"
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SendPromptResponse"
+
+components:
+  schemas:
+    SendPromptRequest:
+      type: object
+      required:
+        - prompt
+      properties:
+        prompt:
+          type: string
+          description: Prompt content that will be run by an LLM
+    SendPromptResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        timestamp:
+          type: string

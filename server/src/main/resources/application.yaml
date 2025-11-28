@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: SheepAI App
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sheepai
+    username: sheepai
+    password: sheepai
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    contexts: dev
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+  threads:
+    virtual:
+      enabled: true
+  security:
+    user:
+      name: changeme
+      password: changeme
+openapi:
+  sheepAI:
+    base-path: "/api"
+prompter:
+  base-url: http://localhost:8000
+server:
+  servlet:
+    context-path: "/api"

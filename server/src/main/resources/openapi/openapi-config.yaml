@@ -1,0 +1,11 @@
+apiPackage: hr.sheepai.app.api
+basePackage: hr.sheepai.app
+configPackage: hr.sheepai.app
+delegatePattern: true
+modelPackage: hr.sheepai.app.api.model
+modelNameSuffix: Dto
+oas3: true
+openApiNullable: false
+performBeanValidation: true
+useJakartaEe: true
+useTags: true

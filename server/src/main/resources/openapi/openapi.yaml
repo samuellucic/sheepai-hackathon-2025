@@ -1,0 +1,33 @@
+openapi: "3.0.0"
+info:
+  title: SheepAI API
+  version: 1.0.0
+  description: API specification for SheepAI hackathon
+
+paths:
+  /examples:
+    get:
+      tags:
+        - example
+      summary: Get all examples
+      operationId: getExamples
+      responses:
+        200:
+          description: Examples
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExampleResponse"
+
+components:
+  schemas:
+    ExampleResponse:
+      title: ExampleResponse
+      type: object
+      properties:
+        name:
+          type: string
+        count:
+          type: number

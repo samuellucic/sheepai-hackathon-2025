@@ -1,0 +1,14 @@
+apiPackage: hr.sheepai.app.prompter.client.api
+artifactId: prompter-service
+artifactUrl: api
+booleanGetterPrefix: is
+groupId: hr.sheepai.app
+invokerPackage: hr.sheepai.app.prompter.client
+library: webclient
+modelPackage: hr.sheepai.app.prompter.client.model
+openApiNullable: false
+performBeanValidation: false
+serializableModel: true
+serializationLibrary: jackson
+useBeanValidation: true
+useJakartaEe: true
