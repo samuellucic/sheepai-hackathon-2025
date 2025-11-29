@@ -30,6 +30,10 @@ public class UserService {
 
     }
 
+    public User getUserByUsername(String username) {
+        return userRepository.findById(username).orElseThrow();
+    }
+
     public void markArticleAsRead(User user, String articleId) {
         if (user.getArticleIds().contains(articleId)) {
             return;
