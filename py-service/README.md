@@ -35,3 +35,12 @@ There are multiple files connected to uv:
 * `pyproject.toml` - contains project metadata
 * `uv.lock` - contains information about project dependencies
 * `.venv` - virutal environment
+
+
+## GAD Instructions
+
+```bash
+uv sync
+docker compose up -d
+uv run main.py
+```
