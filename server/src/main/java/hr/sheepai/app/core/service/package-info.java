@@ -1,4 +1,4 @@
 @NullMarked
-package hr.sheepai.app.llm.service;
+package hr.sheepai.app.core.service;
 
 import org.jspecify.annotations.NullMarked;

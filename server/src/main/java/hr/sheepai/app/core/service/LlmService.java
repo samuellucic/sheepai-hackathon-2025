@@ -1,4 +1,4 @@
-package hr.sheepai.app.llm.service;
+package hr.sheepai.app.core.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.openai.OpenAiChatModel;

@@ -1,7 +1,7 @@
 package hr.sheepai.app.notification.service;
 
-import hr.sheepai.app.llm.entity.User;
-import hr.sheepai.app.llm.service.UserService;
+import hr.sheepai.app.core.entity.User;
+import hr.sheepai.app.core.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;

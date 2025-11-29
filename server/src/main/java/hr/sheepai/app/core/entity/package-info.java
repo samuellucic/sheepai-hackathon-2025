@@ -1,4 +1,4 @@
 @NullMarked
-package hr.sheepai.app.elasticsearch.service;
+package hr.sheepai.app.core.entity;
 
 import org.jspecify.annotations.NullMarked;

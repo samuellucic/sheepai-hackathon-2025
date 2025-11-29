@@ -1,4 +1,4 @@
-package hr.sheepai.app.llm.entity;
+package hr.sheepai.app.core.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -7,15 +7,15 @@ import lombok.Setter;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 @Getter
 @Setter
-public class OverviewAi {
+public class TopicAi {
 
     @Field(type = FieldType.Text)
-    private String subtitle;
+    private String name;
 
-    @Field(type = FieldType.Text)
-    private String text;
+    @Field(type = FieldType.Double)
+    private Double percentage;
 }

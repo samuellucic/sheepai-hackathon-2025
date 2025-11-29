@@ -1,4 +1,4 @@
-package hr.sheepai.app.llm.entity;
+package hr.sheepai.app.core.entity;
 
 import hr.sheepai.app.llm.entity.enumeration.FrequencyType;
 import jakarta.persistence.Id;

@@ -1,6 +1,6 @@
-package hr.sheepai.app.llm.adapter.repository;
+package hr.sheepai.app.core.adapter.repository;
 
-import hr.sheepai.app.llm.entity.User;
+import hr.sheepai.app.core.entity.User;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 
 import java.util.stream.Stream;

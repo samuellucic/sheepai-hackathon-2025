@@ -1,7 +1,7 @@
-package hr.sheepai.app.llm.service;
+package hr.sheepai.app.core.service;
 
-import hr.sheepai.app.llm.adapter.repository.UserRepository;
-import hr.sheepai.app.llm.entity.User;
+import hr.sheepai.app.core.adapter.repository.UserRepository;
+import hr.sheepai.app.core.entity.User;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
