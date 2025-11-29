@@ -1,4 +1,6 @@
 spring:
+  profiles:
+    active: secret
   application:
     name: SheepAI App
   datasource:
