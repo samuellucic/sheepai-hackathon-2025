@@ -65,6 +65,8 @@ def normalize_entry(entry, source: str = "thehackernews"):
         "ingested_at": datetime.now(timezone.utc).isoformat() + "Z",
         "content": None,
         "image_url": None,
+        "topics_ai": None,
+        "summary_ai": None,
         "keywords": [],
         "topics": [],
         "embedding": None,
