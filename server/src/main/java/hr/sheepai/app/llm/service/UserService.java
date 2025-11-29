@@ -1,0 +1,25 @@
+package hr.sheepai.app.llm.service;
+
+import hr.sheepai.app.llm.adapter.repository.UserRepository;
+import hr.sheepai.app.llm.entity.User;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.stream.Stream;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class UserService {
+
+    private final UserRepository userRepository;
+
+    public Stream<User> getAllSubscribedUsers() {
+        return userRepository.findAllByFrequencyIsNotNull();
+    }
+
+    public User save(User user) {
+        return userRepository.save(user);
+    }
+}
