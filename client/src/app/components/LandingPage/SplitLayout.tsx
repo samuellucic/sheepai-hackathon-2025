@@ -13,8 +13,9 @@ export function SplitLayout() {
     <div className="h-full flex overflow-hidden">
       {/* Articles Panel (Left) */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Toggle button bar */}
-        <div className="flex justify-end p-2 border-b flex-shrink-0">
+        {/* Header bar */}
+        <div className="flex items-center justify-between px-6 py-4 border-b flex-shrink-0">
+          <h1 className="text-2xl font-semibold text-balance">Top articles</h1>
           <Button
             variant="ghost"
             size="sm"

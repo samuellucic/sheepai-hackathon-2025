@@ -1,12 +1,14 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { Card } from "@/components/ui/card";
+import { ArrowUpRight } from "lucide-react";
 
 export interface Article {
   id: string;
   title: string;
   summary: string;
-  url: string;
+  href: string;
 }
 
 interface ArticleCardProps {
@@ -15,19 +17,20 @@ interface ArticleCardProps {
 
 export function ArticleCard({ article }: ArticleCardProps) {
   return (
-    <a href={article.url} target="_blank" rel="noopener noreferrer">
-      <Card className="h-full hover:bg-muted/50 transition-colors cursor-pointer">
-        <CardHeader className="pb-2">
-          <CardTitle className="text-base font-medium line-clamp-2">
-            {article.title}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground line-clamp-3">
+    <Link href={article.href}>
+      <Card className="h-full p-5 hover:bg-accent/5 hover:border-accent transition-all duration-200 group cursor-pointer">
+        <div className="flex flex-col h-full">
+          <div className="flex items-start justify-between gap-2 mb-3">
+            <h3 className="text-lg font-semibold leading-tight text-balance group-hover:text-accent transition-colors">
+              {article.title}
+            </h3>
+            <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0" />
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
             {article.summary}
           </p>
-        </CardContent>
+        </div>
       </Card>
-    </a>
+    </Link>
   );
 }
