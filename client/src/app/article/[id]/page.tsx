@@ -1,16 +1,29 @@
 "use client";
 
 import { useState, use, useRef, useEffect } from "react";
-import { PanelRightClose, PanelRightOpen, Sparkles, Send } from "lucide-react";
+import { PanelRightClose, PanelRightOpen, Sparkles, Send, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { Progress } from "@/components/ui/progress";
 import { Navbar } from "@/app/components/Navbar/Navbar";
+import { Article } from "@/types/article";
+import { getFormData } from "@/app/api/form-storage";
 
 interface ChatMessage {
   id: string;
   role: "user" | "ai";
   content: string;
 }
+
+// Stub: GET request to fetch article with user preferences
+// async function fetchArticle(articleId: string, formData: object): Promise<Article> {
+//   const response = await fetch(`/api/article/${articleId}`, {
+//     method: "POST",
+//     headers: { "Content-Type": "application/json" },
+//     body: JSON.stringify({ preferences: formData }),
+//   });
+//   return response.json();
+// }
 
 // Stub: POST request to send user answer and get next question
 // async function sendEngageMessage(articleId: string, userMessage: string): Promise<string> {
@@ -23,7 +36,7 @@ interface ChatMessage {
 //   return data.nextQuestion;
 // }
 
-// Mock AI responses
+// Mock AI responses for engage
 const MOCK_AI_QUESTIONS = [
   "What type of vulnerability was discovered according to the article?",
   "How many websites are reportedly affected by this vulnerability?",
@@ -32,33 +45,59 @@ const MOCK_AI_QUESTIONS = [
   "Great answers! You've demonstrated solid understanding of the article.",
 ];
 
-// Mock article data - will be fetched later
-const MOCK_ARTICLES: Record<string, { title: string; summary: string }> = {
-  "1": {
-    title: "Critical Zero-Day Vulnerability Discovered in Popular Web Framework",
-    summary: "Security researchers have identified a critical vulnerability affecting millions of websites. Patches are being released urgently.",
+// Topic colors for progress bars
+const TOPIC_COLORS = [
+  "bg-blue-500",
+  "bg-emerald-500",
+  "bg-amber-500",
+  "bg-rose-500",
+  "bg-violet-500",
+  "bg-cyan-500",
+];
+
+// Mock article data
+const MOCK_ARTICLE: Article = {
+  id: "25e2e5c811894cf054e2c85df7d77f2aa1945c1c5eae5891164bb0f0e520b47b",
+  title: "Legacy Python Bootstrap Scripts Create Domain-Takeover Risk in Multiple PyPI Packages",
+  url: "https://thehackernews.com/2025/11/legacy-python-bootstrap-scripts-create.html",
+  imageUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMdVHqK8sA27WWR3ySGxson4kuqmBaXHQlFm3PSmRaHV6IGdnk_zK0tUvgrFyKepL2COnnm_yiIBdTy-ho7pFKSPQP7cCxkOugoV0s_2k3dUBYC0FI5BkY2tmR3Tsbxktsq7TnQRqzDhiOHe9SjVrRq2XHt5BYU01ctj8yUA8BTv6cDT8zREtEYAdrViUn/s790-rw-e365/setuptools.jpg",
+  summaryAi: "Researchers found legacy PyPI bootstrap.py in multiple packages; it fetches distribute_setup.py from python-distribute.org, a domain for sale since 2014. Distribute obsolete; still shipped in some packages; Python 2; not auto-run.",
+  overviewAi: {
+    items: [
+      {
+        subtitle: "Why is this article important?",
+        text: "The article highlights a live supply chain risk in PyPI due to legacy bootstrap scripts that may fetch and run an obsolete Distribute installer from a domain that is up for sale, creating potential for domain takeover or malware delivery.",
+      },
+      {
+        subtitle: "What problem does the article address?",
+        text: "It describes a vulnerability in the bootstrap.py script used with zc.buildout that can download and execute distribute_setup.py from the legacy python-distribute.org domain.",
+      },
+      {
+        subtitle: "How mature is the problem or tech?",
+        text: "Rooted in aging tooling (zc.buildout, Distribute) and Python 2, the issue spans years and remains relevant because the domain-based installer pattern can still be weaponized.",
+      },
+      {
+        subtitle: "Constraints and limitations",
+        text: "The risk is constrained by the bootstrap not running automatically and by the script's Python 2 requirement. However, the mere presence of the bootstrap script keeps an attack surface.",
+      },
+    ],
   },
-  "2": {
-    title: "New Ransomware Strain Targets Healthcare Organizations",
-    summary: "A sophisticated ransomware operation has been targeting hospitals and medical facilities across multiple countries.",
-  },
-  "3": {
-    title: "Major Cloud Provider Suffers Data Breach",
-    summary: "Customer data potentially exposed in security incident. Company urges users to rotate credentials immediately.",
-  },
-  "4": {
-    title: "AI-Powered Phishing Attacks on the Rise",
-    summary: "Threat actors leveraging large language models to craft more convincing phishing emails that bypass traditional filters.",
-  },
-  "5": {
-    title: "Supply Chain Attack Compromises Popular NPM Package",
-    summary: "Malicious code injected into widely-used dependency. Developers advised to audit their package-lock files.",
-  },
-  "6": {
-    title: "Government Agencies Warn of State-Sponsored Cyber Campaign",
-    summary: "Joint advisory released detailing tactics and indicators of compromise from advanced persistent threat group.",
+  topicsAi: {
+    topics_ai: [
+      { perc: "30", name: "supply_chain_security" },
+      { perc: "24", name: "domain_takeover" },
+      { perc: "24", name: "malware_and_backdoors" },
+      { perc: "22", name: "bootstrap_script_vulnerability" },
+    ],
   },
 };
+
+function formatTopicName(name: string): string {
+  return name
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
 
 export default function ArticlePage({
   params,
@@ -67,13 +106,64 @@ export default function ArticlePage({
 }) {
   const { id } = use(params);
   const [isEngageOpen, setIsEngageOpen] = useState(true);
+  const [isEngageFullyOpen, setIsEngageFullyOpen] = useState(true);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [questionIndex, setQuestionIndex] = useState(0);
+  const [article, setArticle] = useState<Article | null>(null);
+  const [isArticleLoading, setIsArticleLoading] = useState(true);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
-  const article = MOCK_ARTICLES[id] || { title: `Article ${id}`, summary: "Article not found" };
+  // Fetch article on mount
+  useEffect(() => {
+    async function loadArticle() {
+      setIsArticleLoading(true);
+
+      // Get user preferences from localStorage
+      const formData = getFormData();
+      console.log("Fetching article with preferences:", { id, formData });
+
+      // Stub: Replace with actual API call
+      // const data = await fetchArticle(id, formData);
+
+      // Mock: Simulate API delay
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      setArticle(MOCK_ARTICLE);
+      setIsArticleLoading(false);
+    }
+
+    loadArticle();
+  }, [id]);
+
+  // Fetch first question when engage panel opens
+  useEffect(() => {
+    async function fetchFirstQuestion() {
+      // Only fetch if panel is open and no messages yet
+      if (!isEngageOpen || messages.length > 0) return;
+
+      setIsLoading(true);
+
+      // Stub: Replace with actual API call
+      // const firstQuestion = await sendEngageMessage(id, "START_ENGAGE");
+
+      // Mock: Simulate API delay
+      await new Promise((resolve) => setTimeout(resolve, 800));
+      const firstQuestion = MOCK_AI_QUESTIONS[0];
+
+      const aiMessage: ChatMessage = {
+        id: Date.now().toString(),
+        role: "ai",
+        content: firstQuestion,
+      };
+
+      setMessages([aiMessage]);
+      setQuestionIndex(1);
+      setIsLoading(false);
+    }
+
+    fetchFirstQuestion();
+  }, [isEngageOpen, messages.length, id]);
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -112,6 +202,11 @@ export default function ArticlePage({
     setIsLoading(false);
   };
 
+  // Sort topics by percentage descending
+  const sortedTopics = article?.topicsAi.topics_ai
+    .slice()
+    .sort((a, b) => parseInt(b.perc) - parseInt(a.perc)) || [];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
@@ -122,12 +217,23 @@ export default function ArticlePage({
             <div className="flex-1 flex flex-col min-w-0">
               {/* Header bar */}
               <div className="flex items-center justify-between px-6 py-4 border-b flex-shrink-0">
-                <h1 className="text-2xl font-semibold text-balance">{article.title}</h1>
+                <h1 className="text-2xl font-semibold text-balance line-clamp-2">
+                  {isArticleLoading ? "Loading..." : article?.title}
+                </h1>
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={() => setIsEngageOpen(!isEngageOpen)}
-                  className="gap-2 text-muted-foreground hover:text-foreground"
+                  onClick={() => {
+                    if (isEngageOpen) {
+                      setIsEngageFullyOpen(false);
+                      setIsEngageOpen(false);
+                    } else {
+                      setIsEngageOpen(true);
+                      // Wait for animation to complete before showing content
+                      setTimeout(() => setIsEngageFullyOpen(true), 300);
+                    }
+                  }}
+                  className="gap-2 text-muted-foreground hover:text-foreground flex-shrink-0"
                 >
                   {isEngageOpen ? (
                     <>
@@ -142,11 +248,72 @@ export default function ArticlePage({
                   )}
                 </Button>
               </div>
+
               {/* Article Content */}
               <div className="flex-1 overflow-y-auto py-6">
-                <div className="mx-auto px-4 sm:px-6 max-w-4xl">
-                  <p className="text-muted-foreground">{article.summary}</p>
-                  <p className="mt-4 text-sm text-muted-foreground">Article ID: {id}</p>
+                <div className="mx-auto px-4 sm:px-6 max-w-4xl space-y-8">
+                  {isArticleLoading ? (
+                    <div className="flex items-center justify-center py-12">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+                    </div>
+                  ) : article ? (
+                    <>
+                      {/* Topics */}
+                      <section>
+                        <h2 className="text-lg font-semibold mb-4">Topics</h2>
+                        <div className="space-y-3 max-w-[50%]">
+                          {sortedTopics.map((topic, index) => (
+                            <div key={topic.name} className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span>{formatTopicName(topic.name)}</span>
+                                <span className="text-muted-foreground">{topic.perc}%</span>
+                              </div>
+                              <div className="h-2 bg-muted rounded-full overflow-hidden">
+                                <div
+                                  className={`h-full ${TOPIC_COLORS[index % TOPIC_COLORS.length]} rounded-full transition-all`}
+                                  style={{ width: `${topic.perc}%` }}
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+
+                      {/* Summary */}
+                      <section>
+                        <h2 className="text-lg font-semibold mb-3">Summary</h2>
+                        <p className="text-muted-foreground leading-relaxed">
+                          {article.summaryAi}
+                        </p>
+                        <a
+                          href={article.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-primary hover:underline text-sm mt-4"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                          Read full article
+                        </a>
+                      </section>
+
+                      {/* Overview */}
+                      <section>
+                        <h2 className="text-lg font-semibold mb-4">Overview</h2>
+                        <div className="space-y-4">
+                          {article.overviewAi.items.map((item, index) => (
+                            <div key={index} className="border-l-2 border-primary/30 pl-4">
+                              <h3 className="font-medium text-sm mb-1">{item.subtitle}</h3>
+                              <p className="text-sm text-muted-foreground leading-relaxed">
+                                {item.text}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    </>
+                  ) : (
+                    <p className="text-muted-foreground">Article not found</p>
+                  )}
                 </div>
               </div>
             </div>
@@ -159,7 +326,7 @@ export default function ArticlePage({
                 ${isEngageOpen ? "w-[30%] min-w-[300px]" : "w-0 min-w-0 border-l-0"}
               `}
             >
-              <div className={`h-full w-full ${isEngageOpen ? "opacity-100" : "opacity-0"} transition-opacity duration-200`}>
+              <div className={`h-full w-full ${isEngageFullyOpen ? "opacity-100" : "opacity-0"}`}>
                 {/* Engage Section */}
                 <div className="h-full flex flex-col">
                   <div className="flex-1 overflow-y-auto px-6 py-6">
