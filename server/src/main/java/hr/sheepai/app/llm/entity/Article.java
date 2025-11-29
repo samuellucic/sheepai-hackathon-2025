@@ -51,8 +51,8 @@ public class Article {
     @Field(name = "image_url", type = FieldType.Text)
     private String imageUrl;
 
-    @Field(name = "topics_ai", type = FieldType.Text)
-    private String topicsAi;
+    @Field(name = "topics_ai", type = FieldType.Nested)
+    private List<TopicAi> topicsAi;
 
     @Field(name = "summary_ai", type = FieldType.Text)
     private String summaryAi;
