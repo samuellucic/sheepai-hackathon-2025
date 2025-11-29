@@ -52,7 +52,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
               {article.topics.map((topic) => (
                 <div
                   key={topic.name}
-                  className="relative flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border overflow-hidden"
+                  className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border overflow-hidden"
                   style={{
                     borderColor: topic.color,
                     color: topic.color,
@@ -66,7 +66,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
                     }}
                   />
                   <span className="relative z-10">{topic.name}</span>
-                  <span className="relative z-10 text-[10px] opacity-70">{topic.percentage}%</span>
+                  <span className="relative z-10 text-xs opacity-70">{topic.percentage}%</span>
                 </div>
               ))}
             </div>

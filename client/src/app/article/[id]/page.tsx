@@ -4,7 +4,6 @@ import { useState, use, useRef, useEffect } from "react";
 import { PanelRightClose, PanelRightOpen, Sparkles, Send, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Progress } from "@/components/ui/progress";
 import { Navbar } from "@/app/components/Navbar/Navbar";
 import { Article } from "@/types/article";
 import { getFormData } from "@/app/api/form-storage";
