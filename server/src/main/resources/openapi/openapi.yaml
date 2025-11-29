@@ -1,9 +1,10 @@
 openapi: "3.0.0"
+servers:
+  - url: http://localhost:8080/api
 info:
   title: SheepAI API
   version: 1.0.0
   description: API specification for SheepAI hackathon
-
 paths:
   /completion:
     post:
@@ -39,7 +40,6 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/ExampleResponse"
-
 components:
   schemas:
     ExampleResponse:
@@ -57,7 +57,7 @@ components:
         text:
           type: string
     SimpleCompletionRequest:
-      title: SimpleCompletionRequest
+      title: SimpleCompletionRequesty
       type: object
       properties:
         text:

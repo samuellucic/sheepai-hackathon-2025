@@ -35,6 +35,12 @@ spring:
     user:
       name: changeme
       password: changeme
+  ai:
+    openai:
+      chat:
+        options:
+          model: gpt-5-nano
+          temperature: 1
 openapi:
   sheepAI:
     base-path: ""
