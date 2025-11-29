@@ -29,6 +29,9 @@ spring:
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     contexts: dev
     enabled: true
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
   jpa:
     hibernate:
       ddl-auto: none
