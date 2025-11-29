@@ -15,12 +15,12 @@ export function SplitLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header bar */}
         <div className="flex items-center justify-between px-6 py-4 border-b flex-shrink-0">
-          <h1 className="text-2xl font-semibold text-balance">Top articles</h1>
+          <h1 className="text-2xl font-semibold text-balance">Your articles</h1>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setIsAIOpen(!isAIOpen)}
-            className="gap-2 text-muted-foreground hover:text-foreground"
+            className="gap-2 text-muted-foreground hover:text-primary"
           >
             {isAIOpen ? (
               <>

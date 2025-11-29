@@ -1,8 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { ArticleCard, Article } from "./ArticleCard";
-import { Filter, Sparkles } from "lucide-react";
 
 const MOCK_ARTICLES: Article[] = [
   {
@@ -58,12 +56,16 @@ const MOCK_ARTICLES: Article[] = [
     recommendationScore: 0
   },
   {
-    id: "6",
-    title: "Government Agencies Warn of State-Sponsored Cyber Campaign",
-    summary: "Joint advisory released detailing tactics and indicators of compromise from advanced persistent threat group.",
-    href: "/article/6",
-    topics: [],
-    recommendationScore: 53
+    id: "25e2e5c811894cf054e2c85df7d77f2aa1945c1c5eae5891164bb0f0e520b47b",
+    title: "Legacy Python Bootstrap Scripts Create Domain-Takeover Risk in Multiple PyPI Packages",
+    summary: "Researchers found legacy PyPI bootstrap.py in multiple packages; it fetches distribute_setup.py from python-distribute.org, a domain for sale since 2014. Distribute obsolete; still shipped in some packages; Python 2; not auto-run.",
+    href: "/article/25e2e5c811894cf054e2c85df7d77f2aa1945c1c5eae5891164bb0f0e520b47b",
+    topics: [
+        { name: "Python ", percentage: 57, color: "#8b5cf6" },
+      { name: "Supply Chain Security", percentage: 25, color: "#3b82f6" },
+      { name: "Vulnerability", percentage: 22, color: "#f59e0b" },
+    ],
+    recommendationScore: 85
   },
 ];
 
@@ -71,21 +73,12 @@ export function ArticlesSection() {
   return (
     <div className="h-full overflow-y-auto py-6">
       <div className="mx-auto px-4 sm:px-6 max-w-4xl">
-        <div className="flex items-center justify-end gap-2 mb-4">
-          <Button variant="outline" size="sm">
-            <Sparkles className="h-4 w-4 mr-2" />
-            Personalize
-          </Button>
-          <Button variant="outline" size="sm">
-            <Filter className="h-4 w-4 mr-2" />
-            Filter
-          </Button>
-        </div>
-
         <div className="flex flex-col gap-4">
-          {MOCK_ARTICLES.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
+          {[...MOCK_ARTICLES]
+            .sort((a, b) => b.recommendationScore - a.recommendationScore)
+            .map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
         </div>
       </div>
     </div>
