@@ -50,6 +50,25 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SimpleCompletionResponse"
+  /engage:
+    post:
+      tags:
+        - engage
+      summary: Engage user
+      operationId: engage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EngageRequest"
+      responses:
+        200:
+          description: Summary response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EngageResponse"
   /recommend:
     post:
       tags:
@@ -197,3 +216,18 @@ components:
             type: string
           score:
             type: number
+
+    EngageRequest:
+      title: EngageRequest
+      type: object
+      properties:
+        articleId:
+          type: string
+        text:
+          type: string
+    EngageResponse:
+      title: EngageResponse
+      type: object
+      properties:
+        text:
+          type: string
