@@ -35,13 +35,30 @@ interface ChatMessage {
 //   return data.nextQuestion;
 // }
 
-// Mock AI responses for engage
-const MOCK_AI_QUESTIONS = [
-  "What type of vulnerability was discovered according to the article?",
-  "How many websites are reportedly affected by this vulnerability?",
-  "What immediate action is being taken to address this issue?",
-  "Why do you think this vulnerability is considered 'critical'?",
-  "Great answers! You've demonstrated solid understanding of the article.",
+// Mock AI responses for engage - each entry is [feedback, nextQuestion] except first which is just question
+const MOCK_CONVERSATION = [
+  // First question (no feedback)
+  { question: "What are your key takeaways from the article?" },
+  // After first answer: feedback + next question
+  {
+    feedback: "That's mostly correct, but you missed an important point: the bootstrap script is written in Python 2 and isn't executed automatically. Its mere presence creates an attack surface, which is what makes the domain takeover a real threat if someone runs it unintentionally.",
+    question: "What specific file is responsible for this vulnerability?",
+  },
+  // After second answer
+  {
+    feedback: "Not sure what you meant by that.",
+    question: "Why do you think this type of vulnerability is particularly dangerous for the open-source ecosystem?",
+  },
+  // After third answer
+  {
+    feedback: "Great point about trust in package managers. Supply chain attacks exploit the implicit trust developers place in their dependencies.",
+    question: "What measures could package maintainers take to prevent similar issues?",
+  },
+  // Final
+  {
+    feedback: "Excellent suggestions! Regular audits of legacy code and removing references to abandoned domains are key preventive measures.",
+    question: null, // No more questions
+  },
 ];
 
 // Topic colors for progress bars
@@ -109,9 +126,11 @@ export default function ArticlePage({
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [questionIndex, setQuestionIndex] = useState(0);
+  const [conversationStep, setConversationStep] = useState(0);
   const [article, setArticle] = useState<Article | null>(null);
   const [isArticleLoading, setIsArticleLoading] = useState(true);
+  const [isConversationEnded, setIsConversationEnded] = useState(false);
+  const [showEndButton, setShowEndButton] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   // Fetch article on mount
@@ -146,17 +165,28 @@ export default function ArticlePage({
 
     // Mock: Simulate API delay
     await new Promise((resolve) => setTimeout(resolve, 800));
-    const firstQuestion = MOCK_AI_QUESTIONS[0];
+    const firstQuestion = MOCK_CONVERSATION[0].question;
 
     const aiMessage: ChatMessage = {
       id: Date.now().toString(),
       role: "ai",
-      content: firstQuestion,
+      content: firstQuestion!,
     };
 
     setMessages([aiMessage]);
-    setQuestionIndex(1);
+    setConversationStep(1);
     setIsLoading(false);
+  };
+
+  const handleEndConversation = () => {
+    setIsConversationEnded(true);
+    setShowEndButton(false);
+    const endMessage: ChatMessage = {
+      id: Date.now().toString(),
+      role: "ai",
+      content: "Saved in context for better personalized articles in the future.",
+    };
+    setMessages((prev) => [...prev, endMessage]);
   };
 
   // Auto-scroll to bottom when new messages arrive
@@ -166,7 +196,10 @@ export default function ArticlePage({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim() || isLoading) return;
+    if (!message.trim() || isLoading || isConversationEnded) return;
+
+    // Hide end button when user answers
+    setShowEndButton(false);
 
     const userMessage: ChatMessage = {
       id: Date.now().toString(),
@@ -179,20 +212,41 @@ export default function ArticlePage({
     setIsLoading(true);
 
     // Stub: Replace with actual API call
-    // const nextQuestion = await sendEngageMessage(id, userMessage.content);
+    // const response = await sendEngageMessage(id, userMessage.content);
 
-    // Mock: Simulate API delay and get next question
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    const nextQuestion = MOCK_AI_QUESTIONS[questionIndex % MOCK_AI_QUESTIONS.length];
-    setQuestionIndex((prev) => prev + 1);
+    const currentStep = MOCK_CONVERSATION[conversationStep];
 
-    const aiMessage: ChatMessage = {
-      id: (Date.now() + 1).toString(),
-      role: "ai",
-      content: nextQuestion,
-    };
+    // Mock: Simulate API delay for feedback
+    await new Promise((resolve) => setTimeout(resolve, 800));
 
-    setMessages((prev) => [...prev, aiMessage]);
+    // Add feedback message
+    if (currentStep?.feedback) {
+      const feedbackMessage: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        role: "ai",
+        content: currentStep.feedback,
+      };
+      setMessages((prev) => [...prev, feedbackMessage]);
+    }
+
+    // Mock: Simulate delay before next question
+    await new Promise((resolve) => setTimeout(resolve, 600));
+
+    // Add next question message (if exists)
+    if (currentStep?.question) {
+      const questionMessage: ChatMessage = {
+        id: (Date.now() + 2).toString(),
+        role: "ai",
+        content: currentStep.question,
+      };
+      setMessages((prev) => [...prev, questionMessage]);
+      setShowEndButton(true);
+    } else {
+      // No more questions - auto end
+      handleEndConversation();
+    }
+
+    setConversationStep((prev) => prev + 1);
     setIsLoading(false);
   };
 
@@ -365,20 +419,30 @@ export default function ArticlePage({
                             </div>
                           </div>
                         )}
+                        {showEndButton && !isLoading && (
+                          <div className="flex justify-center">
+                            <button
+                              onClick={handleEndConversation}
+                              className="text-xs text-muted-foreground hover:text-primary transition-colors"
+                            >
+                              End conversation
+                            </button>
+                          </div>
+                        )}
                         <div ref={chatEndRef} />
                       </div>
                     )}
                   </div>
 
-                  {/* Input Area - only show after started */}
-                  {hasStarted && (
+                  {/* Input Area - only show after started and not ended */}
+                  {hasStarted && !isConversationEnded && (
                     <div className="border-t border-border p-4">
                       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
                         <Textarea
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Type your answer..."
-                          className="resize-none min-h-[100px] bg-background"
+                          className="resize-none min-h-[140px] bg-background"
                           onKeyDown={(e) => {
                             if (e.key === "Enter" && !e.shiftKey) {
                               e.preventDefault();
