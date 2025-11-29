@@ -1,6 +1,10 @@
-.PHONY: db-up server-run client-run app-run
+.PHONY: db-up db-restart server-run client-run app-run
 
 db-up:
+	cd server && docker-compose up -d
+
+db-restart:
+	cd server && docker-compose down -v
 	cd server && docker-compose up -d
 
 server-run:
