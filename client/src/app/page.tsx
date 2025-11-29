@@ -1,6 +1,6 @@
 import ArticlesSection from "@components/article-section"
 import AIPromptSection from "@components/ai-prompt-section"
-import ResizableLayout from "appcomponents/resizable-layout"
+import ResizableLayout from "@components/resizable-layout"
 
 export default function Page() {
   return (

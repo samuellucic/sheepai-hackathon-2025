@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import ArticleCard from "@/components/article-card"
+import ArticleCard from "@components/article-card"
 import { Filter, Sparkles } from "lucide-react"
 
 const articles = [
