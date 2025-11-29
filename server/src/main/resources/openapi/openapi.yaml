@@ -6,6 +6,31 @@ info:
   version: 1.0.0
   description: API specification for SheepAI hackathon
 paths:
+  /articles/{articleId}:
+    post:
+      tags:
+        - article
+      operationId: getArticle
+      summary: Get article by ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleRequest"
+      parameters:
+        - in: path
+          name: articleId
+          schema:
+            type: string
+          required: true
+      responses:
+        200:
+          description: Ok response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticleResponse"
   /completion:
     post:
       tags:
@@ -47,12 +72,83 @@ paths:
 
 components:
   schemas:
+    ArticleRequest:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        role:
+          type: string
+        interests:
+          type: array
+          items:
+            type: string
+        experience:
+          type: string
+        contentDepth:
+          type: string
+        primaryGoal:
+          type: string
+        frequency:
+          type: string
+    ArticleResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        url:
+          type: string
+        summary:
+          type: string
+        imageUrl:
+          type: string
+        summaryAi:
+          type: string
+        overviewAi:
+          type: array
+          items:
+            $ref: "#/components/schemas/OverviewAi"
+        topicsAi:
+          $ref: "#/components/schemas/TopicsAi"
+
+    ExampleResponse:
+      title: ExampleResponse
     SimpleCompletionRequest:
       title: SimpleCompletionRequest
       type: object
       properties:
         text:
           type: string
+        count:
+          type: number
+    OverviewAi:
+      type: object
+      properties:
+        subtitle:
+          type: string
+        text:
+          type: string
+    TopicAi:
+      type: object
+      required:
+        - name
+        - perc
+      properties:
+        name:
+          type: string
+        perc:
+          type: number
+    TopicsAi:
+      type: object
+      properties:
+        topicsAi:
+          type: array
+          items:
+            "$ref": "#/components/schemas/TopicAi"
     SimpleCompletionResponse:
       title: SimpleCompletionResponse
       type: object

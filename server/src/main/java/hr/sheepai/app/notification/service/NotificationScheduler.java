@@ -58,7 +58,7 @@ public class NotificationScheduler {
     }
 
     private void sendNotification(User user) {
-        mailService.sendSimpleMessage(user.getUsername(), "Notification for ", "");
+        mailService.sendSimpleMessage(user.getId(), "Notification for ", "");
         user.setLastNotifiedAt(Instant.now());
         userService.save(user);
     }

@@ -12,8 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Objects;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -115,10 +113,10 @@ public class ArticleRecommendationService {
         return new ArticleSummaryRecommendationResponseInnerDto()
                 .title(article.getTitle())
                 .timestamp(article.getPublishedAt())
-                .topicsAi(article.getTopicsAi().stream().map(
+                .topicsAi(article.getTopicsAi().getTopicsAi().stream().map(
                         topicAi -> new ArticleSummaryRecommendationResponseInnerTopicsAiInnerDto()
                                 .name(topicAi.getName())
-                                .percentage(BigDecimal.valueOf(topicAi.getPercentage())))
+                                .percentage(BigDecimal.valueOf(topicAi.getPerc())))
                         .toList())
                 .score(BigDecimal.valueOf(score));
     }
@@ -126,5 +124,4 @@ public class ArticleRecommendationService {
     private Integer findScore() {
         return 50;
     }
-
 }

@@ -21,4 +21,8 @@ public class ArticleService {
     public List<Article> getLatestArticles(int articleCount) {
         return articleRepository.findLatest(Pageable.ofSize(articleCount));
     }
+
+    public Article getArticle(String articleId) {
+        return articleRepository.findById(articleId).orElseThrow();
+    }
 }

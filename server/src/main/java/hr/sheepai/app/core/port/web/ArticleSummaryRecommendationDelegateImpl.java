@@ -1,4 +1,4 @@
-package hr.sheepai.app.core.service.web.port;
+package hr.sheepai.app.core.port.web;
 
 import hr.sheepai.app.api.ArticleSummaryRecommendationApiDelegate;
 import hr.sheepai.app.api.model.ArticleSummaryRecommendationRequestDto;

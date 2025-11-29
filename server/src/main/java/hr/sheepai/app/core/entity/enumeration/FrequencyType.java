@@ -1,4 +1,4 @@
-package hr.sheepai.app.llm.entity.enumeration;
+package hr.sheepai.app.core.entity.enumeration;
 
 public enum FrequencyType {
     DAILY, WEEKLY, REALTIME

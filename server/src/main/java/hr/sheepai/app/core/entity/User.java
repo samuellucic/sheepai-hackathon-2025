@@ -1,6 +1,6 @@
 package hr.sheepai.app.core.entity;
 
-import hr.sheepai.app.llm.entity.enumeration.FrequencyType;
+import hr.sheepai.app.core.entity.enumeration.FrequencyType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,7 +23,7 @@ public class User {
 
     @Id
     @Field(type = FieldType.Text)
-    private String username;
+    private String id;
 
     @Field(type = FieldType.Text)
     private String role;

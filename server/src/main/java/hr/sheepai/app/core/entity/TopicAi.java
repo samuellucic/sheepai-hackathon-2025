@@ -17,5 +17,5 @@ public class TopicAi {
     private String name;
 
     @Field(type = FieldType.Double)
-    private Double percentage;
+    private Double perc;
 }

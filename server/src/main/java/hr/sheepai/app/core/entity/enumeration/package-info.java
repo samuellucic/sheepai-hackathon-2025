@@ -1,4 +1,4 @@
 @NullMarked
-package hr.sheepai.app.llm.entity.enumeration;
+package hr.sheepai.app.core.entity.enumeration;
 
 import org.jspecify.annotations.NullMarked;

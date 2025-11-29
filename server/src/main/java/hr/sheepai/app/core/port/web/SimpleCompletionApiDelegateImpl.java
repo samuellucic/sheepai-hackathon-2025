@@ -1,4 +1,4 @@
-package hr.sheepai.app.core.service.web.port;
+package hr.sheepai.app.core.port.web;
 
 import hr.sheepai.app.api.SimpleCompletionApiDelegate;
 import hr.sheepai.app.api.model.SimpleCompletionRequestDto;
