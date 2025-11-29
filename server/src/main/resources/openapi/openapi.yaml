@@ -6,6 +6,27 @@ info:
   version: 1.0.0
   description: API specification for SheepAI hackathon
 paths:
+  /search:
+    post:
+      tags:
+        - article-search
+      operationId: searchArticle
+      summary: Search articles with query
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleSearchRequest"
+      responses:
+        200:
+          description: Ok response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ArticleResponse"
   /articles/{articleId}:
     post:
       tags:
@@ -31,25 +52,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ArticleResponse"
-  /completion:
-    post:
-      tags:
-        - simple-completion
-      summary: Get simple completion
-      operationId: get-simple-completion
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/SimpleCompletionRequest"
-      responses:
-        200:
-          description: Ok response
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SimpleCompletionResponse"
   /engage:
     post:
       tags:
@@ -133,17 +135,6 @@ components:
             $ref: "#/components/schemas/OverviewAi"
         topicsAi:
           $ref: "#/components/schemas/TopicsAi"
-
-    ExampleResponse:
-      title: ExampleResponse
-    SimpleCompletionRequest:
-      title: SimpleCompletionRequest
-      type: object
-      properties:
-        text:
-          type: string
-        count:
-          type: number
     OverviewAi:
       type: object
       properties:
@@ -168,13 +159,19 @@ components:
           type: array
           items:
             "$ref": "#/components/schemas/TopicAi"
-    SimpleCompletionResponse:
-      title: SimpleCompletionResponse
+    ArticleSearchRequest:
       type: object
+      required:
+        - query
+        - username
+        - bias
       properties:
-        text:
+        query:
           type: string
-
+        username:
+          type: string
+        bias:
+          type: boolean
     ArticleSummaryRecommendationRequest:
       title: ArticleSummaryRecommendationRequest
       type: object
