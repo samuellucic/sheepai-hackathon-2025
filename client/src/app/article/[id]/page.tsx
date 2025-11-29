@@ -233,7 +233,7 @@ export default function ArticlePage({
                       setTimeout(() => setIsEngageFullyOpen(true), 300);
                     }
                   }}
-                  className="gap-2 text-muted-foreground hover:text-foreground flex-shrink-0"
+                  className="gap-2 text-muted-foreground hover:text-primary flex-shrink-0"
                 >
                   {isEngageOpen ? (
                     <>

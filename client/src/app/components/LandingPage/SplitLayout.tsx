@@ -20,7 +20,7 @@ export function SplitLayout() {
             variant="ghost"
             size="sm"
             onClick={() => setIsAIOpen(!isAIOpen)}
-            className="gap-2 text-muted-foreground hover:text-foreground"
+            className="gap-2 text-muted-foreground hover:text-primary"
           >
             {isAIOpen ? (
               <>

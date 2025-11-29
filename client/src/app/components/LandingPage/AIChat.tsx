@@ -83,7 +83,7 @@ export function AIChat() {
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button type="button" className="text-muted-foreground hover:text-foreground">
+                    <button type="button" className="text-muted-foreground hover:text-primary">
                       <Info className="h-4 w-4" />
                     </button>
                   </TooltipTrigger>

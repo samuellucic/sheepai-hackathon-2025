@@ -83,9 +83,11 @@ export function ArticlesSection() {
         </div>
 
         <div className="flex flex-col gap-4">
-          {MOCK_ARTICLES.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
+          {[...MOCK_ARTICLES]
+            .sort((a, b) => b.recommendationScore - a.recommendationScore)
+            .map((article) => (
+              <ArticleCard key={article.id} article={article} />
+            ))}
         </div>
       </div>
     </div>
