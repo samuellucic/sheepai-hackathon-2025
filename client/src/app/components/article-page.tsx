@@ -4,6 +4,8 @@ import ReactMarkdown from "react-markdown"
 import { Button } from "@/components/ui/button"
 import { ExternalLink } from "lucide-react"
 import Link from "next/link"
+import { useState } from "react"
+import { Textarea } from "@/components/ui/textarea"
 
 interface ArticleContentProps {
   article: {
@@ -15,6 +17,35 @@ interface ArticleContentProps {
 }
 
 export default function ArticleContent({ article }: ArticleContentProps) {
+  const [isEngaged, setIsEngaged] = useState(false)
+  const [answer, setAnswer] = useState("")
+  const [feedback, setFeedback] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+
+  const handleSubmitAnswer = async () => {
+    if (!answer.trim()) return
+
+    setIsLoading(true)
+    try {
+      const response = await fetch("/api/engagement-feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: "What are your key takeaways from this article?",
+          answer,
+        }),
+      })
+
+      const data = await response.json()
+      setFeedback(data.feedback)
+    } catch (error) {
+      console.error("Error getting feedback:", error)
+      setFeedback("Sorry, there was an error processing your answer.")
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto px-6 sm:px-8 max-w-7xl py-12 flex gap-12">
@@ -49,10 +80,38 @@ export default function ArticleContent({ article }: ArticleContentProps) {
 
         <aside className="w-64 flex-shrink-0">
           <div className="sticky top-12 flex flex-col gap-6">
-            {/* Engage Me Button - removed rainbow animation */}
-            <Button size="lg" className="w-full">
-              Engage Me
+            <Button size="lg" className="w-full" onClick={() => setIsEngaged(!isEngaged)}>
+              {isEngaged ? "Close" : "Engage Me"}
             </Button>
+
+            {isEngaged && (
+              <div className="border border-border rounded-lg p-4 bg-card space-y-4">
+                <div>
+                  <h3 className="font-semibold text-sm mb-2">Question:</h3>
+                  <p className="text-sm text-muted-foreground">What are your key takeaways from this article?</p>
+                </div>
+
+                <div>
+                  <Textarea
+                    placeholder="Type your answer here..."
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    className="min-h-24 resize-none"
+                  />
+                </div>
+
+                <Button onClick={handleSubmitAnswer} disabled={!answer.trim() || isLoading} className="w-full">
+                  {isLoading ? "Processing..." : "Submit"}
+                </Button>
+
+                {feedback && (
+                  <div className="pt-4 border-t border-border">
+                    <h4 className="font-semibold text-sm mb-2">AI Feedback:</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{feedback}</p>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Original Article Link */}
             <Link
