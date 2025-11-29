@@ -2,6 +2,7 @@ package hr.sheepai.app.core.service;
 
 import hr.sheepai.app.api.model.ArticleSummaryRecommendationRequestDto;
 import hr.sheepai.app.api.model.ArticleSummaryRecommendationResponseInnerDto;
+import hr.sheepai.app.api.model.ArticleSummaryRecommendationResponseInnerTopicsAiInnerDto;
 import hr.sheepai.app.core.entity.Article;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -9,8 +10,10 @@ import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -23,7 +26,8 @@ public class ArticleRecommendationService {
     private final ArticleService articleService;
     private final OpenAiChatModel chatModel;
 
-    private record SelectedIds(List<Integer> ids) {}
+    private record Topic(Integer id, Integer score) {}
+    private record SelectedTopics(List<Topic> selectedTopics) {}
 
     /*public String recommendArticle(String input) {
         var outputConverter = new BeanOutputConverter<>(OutputModel.class);
@@ -53,7 +57,7 @@ public class ArticleRecommendationService {
                     """, a.getId(), a.getTitle(), a.getSummary(), a.getCategories()))
                 .collect(Collectors.joining(",\n"));
 
-        var outputConverter = new BeanOutputConverter<>(SelectedIds.class);
+        var outputConverter = new BeanOutputConverter<>(SelectedTopics.class);
         var prompt_text = String.format("""
             User profile:
             role: %s
@@ -65,8 +69,8 @@ public class ArticleRecommendationService {
             The articles available:
             [%s]
 
-            Return me a list of exactly %s article Ids.
-            I need you to compare user profile to the available articles and return most relevant ids.
+            Return me a list of exactly %s article Ids with relevancy score (value 1-100).
+            I need you to compare user profile to the available articles and return most relevant ids with scores.
             """ + "\n\n" + outputConverter.getFormat(),
                 req.getRole(),
                 req.getInterests(),
@@ -81,16 +85,46 @@ public class ArticleRecommendationService {
         var response = chatModel.call(prompt);
         var content = response.getResult().getOutput().getText();
 
-        var firstIds = List.of(latestArticles.stream().limit(NUMBER_OF_ARTICLES).toList());
         if (content == null) {
-            return firstIds;
+            return latestArticles.stream()
+                    .limit(NUMBER_OF_ARTICLES)
+                    .map(article -> convertIdToArticleSummaryRecommendationResponseInnerDto(article, findScore()))
+                    .toList();
         }
+
 
         var givenIds = latestArticles.stream().map(Article::getId).map(Integer::valueOf).collect(Collectors.toSet());
-        var selectedIds = outputConverter.convert(content).ids();
+        var foundTopics = outputConverter.convert(content).selectedTopics();
+        foundTopics = foundTopics.stream().filter(article -> givenIds.contains(article.id)).toList();
 
-        if (selectedIds.size() == NUMBER_OF_RECOMMENDATIONS && givenIds.containsAll(selectedIds)) {
-            return selectedIds;
-        }
+        var articleMap = latestArticles.stream()
+                .collect(Collectors.toMap(
+                        a -> Integer.valueOf(a.getId()), // key
+                        a -> a                           // value
+                ));
+
+        return foundTopics.stream()
+                .map(topic -> convertIdToArticleSummaryRecommendationResponseInnerDto(articleMap.get(topic), topic.score()))
+                .toList();
     }
+
+    private ArticleSummaryRecommendationResponseInnerDto convertIdToArticleSummaryRecommendationResponseInnerDto(
+            Article article,
+            Integer score
+    ) {
+        return new ArticleSummaryRecommendationResponseInnerDto()
+                .title(article.getTitle())
+                .timestamp(article.getPublishedAt())
+                .topicsAi(List.of(
+                        new ArticleSummaryRecommendationResponseInnerTopicsAiInnerDto()
+                                .name("temp")
+                                .percentage(BigDecimal.valueOf(0.67))
+                ))
+                .score(BigDecimal.valueOf(score));
+    }
+
+    private Integer findScore() {
+        return 50;
+    }
+
 }
