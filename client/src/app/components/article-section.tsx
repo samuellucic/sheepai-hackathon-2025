@@ -10,41 +10,41 @@ const articles = [
     title: "Getting Started with Next.js 16",
     summary:
       "Learn about the latest features in Next.js 16, including improved caching APIs, React 19 support, and Turbopack stability.",
-    href: "#",
+    href: "/article/1",
   },
   {
     id: "2",
     title: "Building AI-Powered Applications",
     summary:
       "Discover how to integrate AI capabilities into your web applications using the Vercel AI SDK and modern LLM providers.",
-    href: "#",
+    href: "/article/2",
   },
   {
     id: "3",
     title: "Server Components Deep Dive",
     summary:
       "Understanding React Server Components and how they revolutionize data fetching and server-side rendering patterns.",
-    href: "#",
+    href: "/article/3",
   },
   {
     id: "4",
     title: "Optimizing Web Performance",
     summary:
       "Best practices for improving Core Web Vitals, reducing bundle sizes, and creating lightning-fast user experiences.",
-    href: "#",
+    href: "/article/4",
   },
   {
     id: "5",
     title: "Database Integration Patterns",
     summary:
       "Explore different approaches to connecting databases with your Next.js application, from ORMs to raw SQL.",
-    href: "#",
+    href: "/article/5",
   },
   {
     id: "6",
     title: "Authentication Best Practices",
     summary: "Implementing secure authentication flows with modern standards like OAuth, JWT, and session management.",
-    href: "#",
+    href: "/article/6",
   },
 ]
 
