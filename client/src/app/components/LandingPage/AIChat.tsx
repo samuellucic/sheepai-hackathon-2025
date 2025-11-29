@@ -11,7 +11,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Search, Sparkles, Info } from "lucide-react";
+import { Search, Sparkles, Info, Type } from "lucide-react";
 
 export function AIChat() {
   const [message, setMessage] = useState("");
@@ -30,14 +30,31 @@ export function AIChat() {
       <div className="flex-1 overflow-y-auto px-6 py-6">
         <div className="flex flex-col items-center justify-center h-full text-center">
           <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-4">
-            <Sparkles className="h-8 w-8 text-accent" />
+            {isAIMode ? (
+              <Sparkles className="h-8 w-8 text-accent" />
+            ) : (
+              <Type className="h-8 w-8 text-accent" />
+            )}
           </div>
-          <h3 className="text-lg font-semibold mb-2 text-balance">
-            How can I help you today?
-          </h3>
-          <p className="text-sm text-muted-foreground max-w-md text-pretty">
-            Search through news articles using AI. Describe what you want to find.
-          </p>
+          {isAIMode ? (
+            <>
+              <h3 className="text-lg font-semibold mb-2 text-balance">
+                Make a personalized search
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-md text-pretty">
+                Results tailored to your profile and preferences.
+              </p>
+            </>
+          ) : (
+            <>
+              <h3 className="text-lg font-semibold mb-2 text-balance">
+                General search
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-md text-pretty">
+                Popular results for a wider audience, no personal data used.
+              </p>
+            </>
+          )}
         </div>
       </div>
 
@@ -47,9 +64,7 @@ export function AIChat() {
           <Textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder={
-              isAIMode ? "Ask a question..." : "Search for keywords..."
-            }
+            placeholder={"Search for your articles..."}
             className="resize-none min-h-[100px] bg-background"
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -62,12 +77,6 @@ export function AIChat() {
             {/* Mode Toggle */}
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
-                <Label
-                  htmlFor="search-mode"
-                  className={`text-xs ${!isAIMode ? "text-foreground" : "text-muted-foreground"}`}
-                >
-                  Text search
-                </Label>
                 <Switch
                   id="search-mode"
                   checked={isAIMode}
@@ -77,26 +86,23 @@ export function AIChat() {
                   htmlFor="search-mode"
                   className={`text-xs ${isAIMode ? "text-foreground" : "text-muted-foreground"}`}
                 >
-                  AI
+                  Personalized
                 </Label>
               </div>
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <button type="button" className="text-muted-foreground hover:text-foreground">
+                    <button type="button" className="text-muted-foreground hover:text-primary">
                       <Info className="h-4 w-4" />
                     </button>
                   </TooltipTrigger>
                   <TooltipContent side="top" className="max-w-xs">
                     <p className="font-medium mb-1">Search Modes</p>
                     <p className="text-xs">
-                      <strong>Text search:</strong> Traditional keyword search.
-                      Finds exact matches in article titles and content.
+                      <strong>Personalized:</strong> Uses your preferences and profile to find relevant articles.
                     </p>
                     <p className="text-xs mt-1">
-                      <strong>AI search:</strong> Semantic search powered by AI.
-                      Understands context and finds related articles even
-                      without exact keyword matches.
+                      <strong>General:</strong> Popular results for wider audience, ignores personal data.
                     </p>
                   </TooltipContent>
                 </Tooltip>
