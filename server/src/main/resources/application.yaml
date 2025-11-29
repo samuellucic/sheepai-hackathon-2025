@@ -1,6 +1,11 @@
 spring:
   application:
     name: SheepAI App
+  elasticsearch:
+    uris:
+     - http://localhost:9200
+    username: elastic
+    password: w1GB15uQ
   datasource:
     url: jdbc:postgresql://localhost:5432/sheepai
     username: sheepai
