@@ -42,16 +42,16 @@ export function AIChat() {
                 Make a personalized search
               </h3>
               <p className="text-sm text-muted-foreground max-w-md text-pretty">
-                Search using your preferences and interests. AI understands context and finds relevant articles for you.
+                Results tailored to your profile and preferences.
               </p>
             </>
           ) : (
             <>
               <h3 className="text-lg font-semibold mb-2 text-balance">
-                Text based search
+                General search
               </h3>
               <p className="text-sm text-muted-foreground max-w-md text-pretty">
-                Traditional keyword search. Finds exact matches in article titles and content.
+                Popular results for a wider audience, no personal data used.
               </p>
             </>
           )}
@@ -99,13 +99,10 @@ export function AIChat() {
                   <TooltipContent side="top" className="max-w-xs">
                     <p className="font-medium mb-1">Search Modes</p>
                     <p className="text-xs">
-                      <strong>Text search:</strong> Traditional keyword search.
-                      Finds exact matches in article titles and content.
+                      <strong>Personalized:</strong> Uses your preferences and profile to find relevant articles.
                     </p>
                     <p className="text-xs mt-1">
-                      <strong>AI search:</strong> Semantic search powered by AI.
-                      Understands context and finds related articles even
-                      without exact keyword matches.
+                      <strong>General:</strong> Popular results for wider audience, ignores personal data.
                     </p>
                   </TooltipContent>
                 </Tooltip>
