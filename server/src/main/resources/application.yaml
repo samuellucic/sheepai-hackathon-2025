@@ -1,8 +1,26 @@
 spring:
+  ai:
+    openai:
+      chat:
+        options:
+          model: gpt-5-nano
+          temperature: 1
+    vectorstore:
+      elasticsearch:
+        index-name: articles
   profiles:
     active: secret
   application:
     name: SheepAI App
+  data:
+    elasticsearch:
+      repositories:
+        enabled: true
+  elasticsearch:
+    uris:
+     - http://localhost:9200
+    username: elastic
+    password: w1GB15uQ
   datasource:
     url: jdbc:postgresql://localhost:5432/sheepai
     username: sheepai
@@ -24,7 +42,7 @@ spring:
       password: changeme
 openapi:
   sheepAI:
-    base-path: "/api"
+    base-path: ""
 prompter:
   base-url: http://localhost:8000
 server:

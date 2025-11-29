@@ -1,3 +1,4 @@
 [tools]
+1password = "latest"
 java = "25"
 node = "24"
