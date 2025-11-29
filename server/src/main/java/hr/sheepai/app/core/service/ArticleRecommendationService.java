@@ -115,11 +115,11 @@ public class ArticleRecommendationService {
         return new ArticleSummaryRecommendationResponseInnerDto()
                 .title(article.getTitle())
                 .timestamp(article.getPublishedAt())
-                .topicsAi(List.of(
-                        new ArticleSummaryRecommendationResponseInnerTopicsAiInnerDto()
-                                .name("temp")
-                                .percentage(BigDecimal.valueOf(0.67))
-                ))
+                .topicsAi(article.getTopicsAi().stream().map(
+                        topicAi -> new ArticleSummaryRecommendationResponseInnerTopicsAiInnerDto()
+                                .name(topicAi.getName())
+                                .percentage(BigDecimal.valueOf(topicAi.getPercentage())))
+                        .toList())
                 .score(BigDecimal.valueOf(score));
     }
 
