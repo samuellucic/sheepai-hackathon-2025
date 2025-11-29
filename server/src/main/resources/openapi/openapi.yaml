@@ -5,6 +5,25 @@ info:
   description: API specification for SheepAI hackathon
 
 paths:
+  /completion:
+    post:
+      tags:
+        - simple-completion
+      summary: Get simple completion
+      operationId: get-simple-completion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimpleCompletionRequest"
+      responses:
+        200:
+          description: Ok response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimpleCompletionResponse"
   /examples:
     get:
       tags:
@@ -31,3 +50,15 @@ components:
           type: string
         count:
           type: number
+    SimpleCompletionResponse:
+      title: SimpleCompletionResponse
+      type: object
+      properties:
+        text:
+          type: string
+    SimpleCompletionRequest:
+      title: SimpleCompletionRequest
+      type: object
+      properties:
+        text:
+          type: string
