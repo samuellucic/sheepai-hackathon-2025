@@ -1,10 +1,10 @@
-package hr.sheepai.app.llm.port.web;
+package hr.sheepai.app.core.service.web.port;
 
 import hr.sheepai.app.api.ArticleSummaryRecommendationApiDelegate;
 import hr.sheepai.app.api.model.ArticleSummaryRecommendationRequestDto;
 import hr.sheepai.app.api.model.ArticleSummaryRecommendationResponseInnerDto;
 import hr.sheepai.app.common.stereotype.Port;
-import hr.sheepai.app.llm.service.ArticleRecommendationService;
+import hr.sheepai.app.core.service.ArticleRecommendationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 

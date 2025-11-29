@@ -1,6 +1,6 @@
-package hr.sheepai.app.llm.adapter.repository;
+package hr.sheepai.app.core.adapter.repository;
 
-import hr.sheepai.app.llm.entity.Article;
+import hr.sheepai.app.core.entity.Article;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.annotations.Query;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
@@ -18,4 +18,13 @@ public interface ArticleRepository extends ElasticsearchRepository<Article, Stri
         }
     """)
     List<Article> searchByMultiMatch(String query, Pageable pageable);
+
+    @Query("""
+        {
+          "sort": [
+            { "publishedAt": { "order": "desc" } }
+          ]
+        }
+    """)
+    List<Article> findLatest(Pageable pageable);
 }

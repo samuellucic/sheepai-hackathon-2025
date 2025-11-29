@@ -1,4 +1,4 @@
-package hr.sheepai.app.llm.entity;
+package hr.sheepai.app.core.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -62,4 +62,7 @@ public class Article {
 
     @Field(type = FieldType.Text)
     private List<String> topics;
+
+    @Field(name = "overview_ai", type = FieldType.Object)
+    private OverviewAi overviewAi;
 }

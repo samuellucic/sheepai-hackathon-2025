@@ -1,6 +1,6 @@
-package hr.sheepai.app.llm.service;
+package hr.sheepai.app.core.service;
 
-import hr.sheepai.app.llm.entity.Article;
+import hr.sheepai.app.core.entity.Article;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

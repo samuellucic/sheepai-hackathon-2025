@@ -1,7 +1,7 @@
-package hr.sheepai.app.llm.service;
+package hr.sheepai.app.core.service;
 
-import hr.sheepai.app.llm.adapter.repository.ArticleRepository;
-import hr.sheepai.app.llm.entity.Article;
+import hr.sheepai.app.core.adapter.repository.ArticleRepository;
+import hr.sheepai.app.core.entity.Article;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -16,5 +16,9 @@ public class ArticleService {
 
     public List<Article> getArticlesByPrompt(String query, int articleCount) {
         return articleRepository.searchByMultiMatch(query, Pageable.ofSize(articleCount));
+    }
+
+    public List<Article> getLatestArticles(int articleCount) {
+        return articleRepository.findLatest(Pageable.ofSize(articleCount));
     }
 }
