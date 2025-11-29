@@ -1,5 +1,6 @@
 import ArticleContent from "@components/article-page"
 import { notFound } from "next/navigation"
+import { use } from "react";
 
 const articlesData: Record<string, any> = {
   "1": {
@@ -202,8 +203,9 @@ Libraries like NextAuth.js, Clerk, and Auth0 provide battle-tested authenticatio
   },
 }
 
-export default function ArticlePage({ params }: { params: { id: string } }) {
-  const article = articlesData[params.id]
+export default function ArticlePage({ params }: {params:{id:string}}) {
+  const { id } = use(params as any) as any;
+  const article = articlesData[id];
 
   if (!article) {
     notFound()
