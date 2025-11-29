@@ -29,10 +29,26 @@ spring:
     change-log: classpath:/db/changelog/db.changelog-master.yaml
     contexts: dev
     enabled: true
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
   jpa:
     hibernate:
       ddl-auto: none
     show-sql: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
   threads:
     virtual:
       enabled: true

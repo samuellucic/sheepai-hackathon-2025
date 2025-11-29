@@ -1,10 +1,6 @@
 package hr.sheepai.app.core.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
@@ -51,8 +47,8 @@ public class Article {
     @Field(name = "image_url", type = FieldType.Text)
     private String imageUrl;
 
-    @Field(name = "topics_ai", type = FieldType.Text)
-    private String topicsAi;
+    @Field(name = "topics_ai", type = FieldType.Nested)
+    private List<TopicAi> topicsAi;
 
     @Field(name = "summary_ai", type = FieldType.Text)
     private String summaryAi;
