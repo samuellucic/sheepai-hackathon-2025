@@ -18,10 +18,7 @@ type HeaderItem = {
   submenu?: SubmenuItem[];
 };
 
-const headerItems: HeaderItem[] = [
-  { url: '/home', label: 'Evaluate' },
-  { url: '/detections', label: 'Detections' },
-];
+const headerItems: HeaderItem[] = [];
 
 const Header = () => {
   const router = useRouter();
@@ -51,7 +48,7 @@ const Header = () => {
     (e: SyntheticEvent) => {
       e.preventDefault();
       logout();
-      router.push('/home');
+      router.push('/');
     },
     [logout, router]
   );
