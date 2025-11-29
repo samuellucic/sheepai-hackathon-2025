@@ -1,23 +1,24 @@
 package hr.sheepai.app.llm.service;
 
+import hr.sheepai.app.api.model.ArticleSummaryRecommendationRequestDto;
+import hr.sheepai.app.api.model.ArticleSummaryRecommendationResponseInnerDto;
+import hr.sheepai.app.elasticsearch.service.RagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ArticleRecommendationService {
 
-    public record OutputModel(
-            String name,
-            String summary
-    ) {}
-
     private final OpenAiChatModel chatModel;
+    private final RagService ragService;
 
-    public String recommendArticle(String input) {
+    /*public String recommendArticle(String input) {
         var outputConverter = new BeanOutputConverter<>(OutputModel.class);
 
         var prompt_text = "Create the summary for text: " + input;
@@ -27,6 +28,12 @@ public class ArticleRecommendationService {
         var content = response.getResult().getOutput().getText();
         var result = outputConverter.convert(content);
         return result.toString();
+    }*/
+
+    public List<ArticleSummaryRecommendationResponseInnerDto> recommendArticles(
+            ArticleSummaryRecommendationRequestDto articleSummaryRecommendationRequestDto
+    ) {
+        ragService.
     }
 
 }

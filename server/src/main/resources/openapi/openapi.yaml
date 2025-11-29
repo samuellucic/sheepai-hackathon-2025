@@ -25,40 +25,79 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SimpleCompletionResponse"
-  /examples:
-    get:
+  /recommend:
+    post:
       tags:
-        - example
-      summary: Get all examples
-      operationId: getExamples
+        - article-summary-recommendation
+      summary: Get article summary
+      operationId: get-article-summary
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleSummaryRecommendationRequest"
       responses:
         200:
-          description: Examples
+          description: Summary response
           content:
             application/json:
               schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/ExampleResponse"
+                $ref: "#/components/schemas/ArticleSummaryRecommendationResponse"
+
 components:
   schemas:
-    ExampleResponse:
-      title: ExampleResponse
+    SimpleCompletionRequest:
+      title: SimpleCompletionRequest
       type: object
       properties:
-        name:
+        text:
           type: string
-        count:
-          type: number
     SimpleCompletionResponse:
       title: SimpleCompletionResponse
       type: object
       properties:
         text:
           type: string
-    SimpleCompletionRequest:
-      title: SimpleCompletionRequesty
+
+    ArticleSummaryRecommendationRequest:
+      title: ArticleSummaryRecommendationRequest
       type: object
       properties:
-        text:
+        role:
           type: string
+        interests:
+          type: array
+          items:
+            type: string
+        experience:
+          type: string
+        contentDepth:
+          type: string
+        primaryGoal:
+          type: string
+        clickedArticles:
+          type: array
+          items:
+            type: integer
+    ArticleSummaryRecommendationResponse:
+      title: ArticleSummaryRecommendationResponse
+      type: array
+      items:
+        type: object
+        properties:
+          title:
+            type: string
+          topicsAi:
+            type: array
+            items:
+              type: object
+              properties:
+                name:
+                  type: string
+                percentage:
+                  type: number
+          timestamp:
+            type: string
+          score:
+            type: number
