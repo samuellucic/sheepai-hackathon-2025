@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { clearAllFormData } from "@/app/api/form-storage";
+import { WithNavbar } from "@/app/components/layouts/WithNavbar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -18,8 +19,9 @@ export function LandingPage({ onReset }: LandingPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <Card className="w-full max-w-4xl">
+    <WithNavbar>
+      <div className="flex items-center justify-center p-4 min-h-[calc(100vh-3.5rem)]">
+        <Card className="w-full max-w-4xl">
         <CardHeader>
           <CardTitle className="text-3xl font-bold">
             Welcome to HackerNews Summaries
@@ -70,6 +72,7 @@ export function LandingPage({ onReset }: LandingPageProps) {
           </div>
         </CardContent>
       </Card>
-    </div>
+      </div>
+    </WithNavbar>
   );
 }
