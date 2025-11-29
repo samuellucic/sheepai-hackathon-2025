@@ -135,34 +135,29 @@ export default function ArticlePage({
     loadArticle();
   }, [id]);
 
-  // Fetch first question when engage panel opens
-  useEffect(() => {
-    async function fetchFirstQuestion() {
-      // Only fetch if panel is open and no messages yet
-      if (!isEngageOpen || messages.length > 0) return;
+  const [hasStarted, setHasStarted] = useState(false);
 
-      setIsLoading(true);
+  const handleStartEngage = async () => {
+    setHasStarted(true);
+    setIsLoading(true);
 
-      // Stub: Replace with actual API call
-      // const firstQuestion = await sendEngageMessage(id, "START_ENGAGE");
+    // Stub: Replace with actual API call
+    // const firstQuestion = await sendEngageMessage(id, "START_ENGAGE");
 
-      // Mock: Simulate API delay
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      const firstQuestion = MOCK_AI_QUESTIONS[0];
+    // Mock: Simulate API delay
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    const firstQuestion = MOCK_AI_QUESTIONS[0];
 
-      const aiMessage: ChatMessage = {
-        id: Date.now().toString(),
-        role: "ai",
-        content: firstQuestion,
-      };
+    const aiMessage: ChatMessage = {
+      id: Date.now().toString(),
+      role: "ai",
+      content: firstQuestion,
+    };
 
-      setMessages([aiMessage]);
-      setQuestionIndex(1);
-      setIsLoading(false);
-    }
-
-    fetchFirstQuestion();
-  }, [isEngageOpen, messages.length, id]);
+    setMessages([aiMessage]);
+    setQuestionIndex(1);
+    setIsLoading(false);
+  };
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -329,16 +324,20 @@ export default function ArticlePage({
                 {/* Engage Section */}
                 <div className="h-full flex flex-col">
                   <div className="flex-1 overflow-y-auto px-6 py-6">
-                    {messages.length === 0 ? (
+                    {!hasStarted ? (
                       <div className="flex flex-col items-center justify-center h-full text-center">
                         <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mb-4">
                           <Sparkles className="h-8 w-8 text-accent" />
                         </div>
-                        <h3 className="text-lg font-semibold mb-2 text-balance">
-                          Test your understanding
-                        </h3>
+                        <Button
+                          onClick={handleStartEngage}
+                          className="mb-4"
+                        >
+                          <Sparkles className="h-4 w-4 mr-2" />
+                          Engage me
+                        </Button>
                         <p className="text-sm text-muted-foreground max-w-md text-pretty">
-                          Answer questions about the article to reinforce what you&apos;ve learned and confirm your comprehension.
+                            See how much of the article you have read thoughtfully :D
                         </p>
                       </div>
                     ) : (
@@ -371,34 +370,36 @@ export default function ArticlePage({
                     )}
                   </div>
 
-                  {/* Input Area */}
-                  <div className="border-t border-border p-4">
-                    <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-                      <Textarea
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Type your answer..."
-                        className="resize-none min-h-[100px] bg-background"
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !e.shiftKey) {
-                            e.preventDefault();
-                            handleSubmit(e);
-                          }
-                        }}
-                      />
-                      <div className="flex items-center justify-end">
-                        <Button
-                          type="submit"
-                          size="sm"
-                          disabled={!message.trim() || isLoading}
-                          className="bg-primary hover:bg-primary/90"
-                        >
-                          <Send className="h-4 w-4 mr-2" />
-                          Send
-                        </Button>
-                      </div>
-                    </form>
-                  </div>
+                  {/* Input Area - only show after started */}
+                  {hasStarted && (
+                    <div className="border-t border-border p-4">
+                      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                        <Textarea
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          placeholder="Type your answer..."
+                          className="resize-none min-h-[100px] bg-background"
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" && !e.shiftKey) {
+                              e.preventDefault();
+                              handleSubmit(e);
+                            }
+                          }}
+                        />
+                        <div className="flex items-center justify-end">
+                          <Button
+                            type="submit"
+                            size="sm"
+                            disabled={!message.trim() || isLoading}
+                            className="bg-primary hover:bg-primary/90"
+                          >
+                            <Send className="h-4 w-4 mr-2" />
+                            Send
+                          </Button>
+                        </div>
+                      </form>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
