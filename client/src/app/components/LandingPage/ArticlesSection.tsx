@@ -1,8 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { ArticleCard, Article } from "./ArticleCard";
-import { Filter, Sparkles } from "lucide-react";
 
 const MOCK_ARTICLES: Article[] = [
   {
@@ -71,17 +69,6 @@ export function ArticlesSection() {
   return (
     <div className="h-full overflow-y-auto py-6">
       <div className="mx-auto px-4 sm:px-6 max-w-4xl">
-        <div className="flex items-center justify-end gap-2 mb-4">
-          <Button variant="outline" size="sm">
-            <Sparkles className="h-4 w-4 mr-2" />
-            Personalize
-          </Button>
-          <Button variant="outline" size="sm">
-            <Filter className="h-4 w-4 mr-2" />
-            Filter
-          </Button>
-        </div>
-
         <div className="flex flex-col gap-4">
           {[...MOCK_ARTICLES]
             .sort((a, b) => b.recommendationScore - a.recommendationScore)
