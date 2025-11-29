@@ -6,22 +6,24 @@ import hr.sheepai.app.api.model.SimpleCompletionResponseDto;
 import hr.sheepai.app.common.stereotype.Port;
 import hr.sheepai.app.llm.service.ArticleRecommendationService;
 import hr.sheepai.app.llm.service.LlmService;
+import hr.sheepai.app.llm.service.SimpleCompletionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-
 
 @Port
 @RequiredArgsConstructor
 public class SimpleCompletionApiDelegateImpl implements SimpleCompletionApiDelegate {
+
+    private final SimpleCompletionService simpleCompletionService;
 
     private final LlmService llmService;
     private final ArticleRecommendationService articleRecommendationService;
 
     @Override
     public ResponseEntity<SimpleCompletionResponseDto> getSimpleCompletion(
-            SimpleCompletionRequestDto simpleCompletionRequestDto
-    ) {
+            SimpleCompletionRequestDto simpleCompletionRequestDto) {
+        simpleCompletionService.query(simpleCompletionRequestDto.getText());
         var response = articleRecommendationService.recommendArticle(simpleCompletionRequestDto.getText());
-        return ResponseEntity.ok(new SimpleCompletionResponseDto().text(response));
+        return ResponseEntity.ok(new SimpleCompletionResponseDto());
     }
 }

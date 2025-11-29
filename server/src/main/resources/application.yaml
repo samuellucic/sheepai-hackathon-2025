@@ -1,8 +1,16 @@
 spring:
+  ai:
+    vectorstore:
+      elasticsearch:
+        index-name: articles
   profiles:
     active: secret
   application:
     name: SheepAI App
+  data:
+    elasticsearch:
+      repositories:
+        enabled: true
   elasticsearch:
     uris:
      - http://localhost:9200

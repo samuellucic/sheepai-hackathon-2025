@@ -6,21 +6,6 @@ info:
   version: 1.0.0
   description: API specification for SheepAI hackathon
 paths:
-  /examples:
-    get:
-      tags:
-        - example
-      summary: Get all examples
-      operationId: getExamples
-      responses:
-        200:
-          description: Examples
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/ExampleResponse"
   /completion:
     post:
       tags:
@@ -40,7 +25,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/SimpleCompletionResponse"
-
+  /examples:
+    get:
+      tags:
+        - example
+      summary: Get all examples
+      operationId: getExamples
+      responses:
+        200:
+          description: Examples
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ExampleResponse"
 components:
   schemas:
     ExampleResponse:
