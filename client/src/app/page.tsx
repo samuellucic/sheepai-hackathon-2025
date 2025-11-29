@@ -1,7 +1,5 @@
-import { redirect } from 'next/navigation';
-
 const HomePage = () => {
-  return redirect('/home');
+  return <div>Welcome</div>;
 };
 
 export default HomePage;
