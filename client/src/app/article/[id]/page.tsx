@@ -100,10 +100,9 @@ const MOCK_ARTICLE: Article = {
   },
   topicsAi: {
     topics_ai: [
-      { perc: "30", name: "supply_chain_security" },
-      { perc: "24", name: "domain_takeover" },
-      { perc: "24", name: "malware_and_backdoors" },
-      { perc: "22", name: "bootstrap_script_vulnerability" },
+      { perc: "57", name: "python" },
+      { perc: "25", name: "supply_chain_security" },
+      { perc: "22", name: "vulnerability" },
     ],
   },
 };
