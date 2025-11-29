@@ -36,8 +36,7 @@ export function AIChat() {
             How can I help you today?
           </h3>
           <p className="text-sm text-muted-foreground max-w-md text-pretty">
-            Ask questions about the articles, request summaries, or explore
-            topics in more detail.
+            Search through news articles using AI. Describe what you want to find.
           </p>
         </div>
       </div>
